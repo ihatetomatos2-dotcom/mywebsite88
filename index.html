@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Personas Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #2d3748;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,101.3C1248,85,1344,75,1392,69.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+            animation: wave 15s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease 0.3s both;
+            z-index: 1;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            animation: bounce 2s infinite;
+            z-index: 1;
+        }
+
+        .scroll-indicator::after {
+            content: '↓';
+            font-size: 2rem;
+            color: white;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .persona-grid {
+            display: grid;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .persona-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        .persona-card:nth-child(1) { animation-delay: 0.2s; }
+        .persona-card:nth-child(2) { animation-delay: 0.4s; }
+        .persona-card:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .persona-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(102, 126, 234, 0.3);
+        }
+
+        .persona-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .persona-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            flex-shrink: 0;
+        }
+
+        .persona-info h2 {
+            font-size: 2rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .persona-info .age-occupation {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+
+        .persona-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .persona-section h3 {
+            color: #667eea;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .persona-section p {
+            color: #4a5568;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+        }
+
+        .demographics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .demo-item {
+            background: #f7fafc;
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .demo-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .subtitle { font-size: 1.2rem; }
+            .persona-header { flex-direction: column; text-align: center; }
+            .persona-photo { width: 100px; height: 100px; font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>User Personas Portfolio</h1>
+        <p class="subtitle">Understanding Our Users Through Data-Driven Insights</p>
+        <div class="scroll-indicator"></div>
+    </div>
+
+    <div class="container">
+        <div class="persona-grid">
+            <!-- Persona 1: Sarah Tanaka -->
+            <div class="persona-card">
+                <div class="persona-header">
+                    <div class="persona-photo">ST</div>
+                    <div class="persona-info">
+                        <h2>Sarah Tanaka</h2>
+                        <p class="age-occupation">28 • Marketing Specialist</p>
+                    </div>
+                </div>
+
+                <div class="persona-section">
+                    <h3>📍 Demographics</h3>
+                    <div class="demographics">
+                        <div class="demo-item">
+                            <strong>Age</strong>
+                            <span>28 years old</span>
+                        </div>
+                        <div class="demo-item">
+                            <strong>Location</strong>
+                            <span>San Francisco, CA</span>
+                        </div>
+                        <div class="demo-item">
+                            <strong>Education</strong>
+                            <span>Bachelor's in Marketing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="persona-section">
+                    <h3>🎯 Goals & Needs</h3>
+                    <p>To find easy-to-use analytics tools to track social media performance and deliver actionable insights to stakeholders quickly and efficiently.</p>
+                </div>
+
+                <div class="persona-section">
+                    <h3>⚡ Pain Points</h3>
+                    <p>Overwhelmed by complex dashboards and time-consuming reports. Struggles with tools that require extensive training and don't provide clear, actionable insights at a glance.</p>
+                </div>
+
+                <div class="persona-section">
+                    <h3>💡 Behavior</h3>
+                    <p>Checks performance metrics daily on mobile device during commute. Prefers automated insights and visual representations. Makes quick decisions based on real-time data.</p>
+                </div>
+
+                <div class="persona-section">
+                    <h3>🚀 Motivation</h3>
+                    <p>Wants to save time and impress her manager with clear, professional results. Driven by career advancement and recognition for data-driven decision making.</p>
+                </div>
+
+                <div class="persona-section">
+                    <h3>📱 Preferred Channels</h3>
+                    <div class="tags">
+                        <span class="tag">Mobile Apps</span>
+                        <span class="tag">Email Notifications</span>
+                        <span class="tag">Dashboard Widgets</span>
+                        <span class="tag">Slack Integration</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Persona 2: Example Tech Enthusiast -->
+            <div class="persona-card">
+                <div class="persona-header">
+                    <div class="persona-photo">MR</div>
+                    <div class="persona-info">
+                        <h2>Marcus Rodriguez</h2>
+                        <p class="age-occupation">35 • Product Manager</p>
+                    </div>
+                </div>
+
+                <div class="persona-section">
+                    <h3>📍 Demographics</h3>
+                    <div class="demographics">
+                        <div class="demo-item">
+                            <strong>Age</strong>
+                            <span>35 years old</span>
+                        </div>
+                        <div class="demo-item">
+                            <strong>Location</strong>
+                            <span>Austin, TX</span>
+                        </div>
+                        <div class="demo-item">
+                            <strong>Education</strong>
+                            <span>MBA in Technology Management</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="persona-section">
+                    <h3>🎯 Goals & Needs</h3>
+                    <p>Streamline product development workflows and improve team collaboration. Seeks tools that integrate seamlessly with existing tech stack.</p>
+                </div>
+
+                <div class="persona-section">
+                    <h3>⚡ Pain Points</h3>
+                    <p>Frustrated by disconnected tools and inefficient communication across departments. Wastes time switching between multiple platforms to gather project insights.</p>
+                </div>
+
+                <div class="persona-section">
+                    <h3>💡 Behavior</h3>
+                    <p>Heavy desktop user who spends 8+ hours daily managing projects. Loves keyboard shortcuts and automation. Early adopter of new productivity tools.</p>
+                </div>
+
+                <div class="persona-section">
+                    <h3>🚀 Motivation</h3>
+                    <p>Driven by efficiency and innovation. Wants to deliver products faster while maintaining high quality standards. Values tools that provide competitive advantages.</p>
+                </div>
+
+                <div class="persona-section">
+                    <h3>📱 Preferred Channels</h3>
+                    <div class="tags">
+                        <span class="tag">Desktop Software</span>
+                        <span class="tag">API Integrations</span>
+                        <span class="tag">Video Calls</span>
+                        <span class="tag">Project Management Tools</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Persona 3: Creative Professional -->
+            <div class="persona-card">
+                <div class="persona-header">
+                    <div class="persona-photo">EC</div>
+                    <div class="persona-info">
+                        <h2>Emma Chen</h2>
+                        <p class="age-occupation">29 • UX/UI Designer</p>
+                    </div>
+                </div>
+
+                <div class="persona-section">
+                    <h3>📍 Demographics</h3>
+                    <div class="demographics">
+                        <div class="demo-item">
+                            <strong>Age</strong>
+                            <span>29 years old</span>
+                        </div>
+                        <div class="demo-item">
+                            <strong>Location</strong>
+                            <span>New York, NY</span>
+                        </div>
+                        <div class="demo-item">
+                            <strong>Education</strong>
+                            <span>BFA in Digital Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="persona-section">
+                    <h3>🎯 Goals & Needs</h3>
+                    <p>Create beautiful, user-centered designs that solve real problems. Needs design systems and collaboration tools that inspire creativity while maintaining consistency.</p>
+                </div>
+
+                <div class="persona-section">
+                    <h3>⚡ Pain Points</h3>
+                    <p>Struggles with design handoff to developers. Frustrated by tools with steep learning curves that hinder creative flow. Lacks efficient feedback loops with clients.</p>
+                </div>
+
+                <div class="persona-section">
+                    <h3>💡 Behavior</h3>
+                    <p>Works across multiple devices (tablet for sketching, desktop for detailed work). Active in design communities. Regularly attends webinars and design conferences.</p>
+                </div>
+
+                <div class="persona-section">
+                    <h3>🚀 Motivation</h3>
+                    <p>Passionate about creating delightful user experiences. Motivated by recognition in the design community and building a strong portfolio. Values work-life balance.</p>
+                </div>
+
+                <div class="persona-section">
+                    <h3>📱 Preferred Channels</h3>
+                    <div class="tags">
+                        <span class="tag">Design Tools (Figma)</span>
+                        <span class="tag">Instagram</span>
+                        <span class="tag">Behance</span>
+                        <span class="tag">Discord Communities</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
